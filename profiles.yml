@@ -1,0 +1,12 @@
+default:
+  outputs:
+    dev:
+      type: snowflake
+      account: unused
+      user: unused
+      password: unused
+      role: unused
+      warehouse: unused
+      database: unused
+      schema: unused
+  target: dev

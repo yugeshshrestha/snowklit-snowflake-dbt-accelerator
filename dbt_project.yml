@@ -1,0 +1,25 @@
+name: 'snowflake_accelerator'
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  snowflake_accelerator:
+    # Set the target database using the variable from EXECUTE command
+    +database: "{{ var('target_db', 'DEV_DB') }}"
+    
+    staging:
+      +schema: bronze
+      +materialized: view
+    silver:
+      +schema: silver
+      +materialized: ephemeral
+    marts:
+      +schema: gold
+      +materialized: table

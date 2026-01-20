@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw_source
+    database: RAW_DB
+    schema: LANDING
+    tables:
+      - name: orders
+      - name: customers
